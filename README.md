@@ -69,6 +69,16 @@ Web-збірка: `flutter build web` проходить (перевірила �
 
 У `.github/workflows/pages.yml` налаштована збірка й публікація web-версії на GitHub Pages при пуші в `main`. Щоб воно запрацювало, у репозиторії треба ввімкнути Settings - Pages - Source: GitHub Actions. Жива версія: https://yuliaforweb.github.io/flutter-widgets-kobzeva/
 
+## Скріншоти
+
+Знімки зі збірки для web у вузькому вікні.
+
+- [Вкладка «Віджети»](docs/screenshots/01-widgets-top.png)
+- [Лічильник](docs/screenshots/02-counter.png)
+- [Список товарів](docs/screenshots/03-products.png)
+- [Товари з обраним](docs/screenshots/04-products-favorites.png)
+- [Профіль і обрані товари](docs/screenshots/05-profile-favorites.png)
+
 ## Труднощі
 
 - Клас `WidgetsApp` збігається з назвою з самого Flutter, і тест не компілювався (`ambiguous_import`). Перейменувала в `ShopApp`.
@@ -77,6 +87,6 @@ Web-збірка: `flutter build web` проходить (перевірила �
 
 ## Що ще не зроблено
 
-- Скриншоти екранів і відео-демо.
+- Відео-демо.
 - Посилання на Figma і Miro/Draw.io: діаграми поки лише в Mermaid у `docs/architecture.md`.
 - Посилання на web-демо та APK.
