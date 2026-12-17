@@ -1,3 +1,82 @@
-# mobile_widgets_app
+# flutter-widgets-kobzeva
 
-A new Flutter project.
+Практична 5 («Віджети і компоненти»). Невеликий застосунок-вітрина з власними віджетами: профіль, кнопка, анімований лічильник і картка товару. Усе без бекенду, дані лежать у коді.
+
+## Що в застосунку
+
+Три вкладки внизу:
+
+1. **Віджети** - демонстрація: перемикач компактного/розгорнутого профілю, вибір стилю кнопки (primary, secondary, danger, outline), імітація завантаження на кнопці й лічильник, максимум якого можна міняти слайдером.
+2. **Товари** - список із шести карток. Спочатку 1,5 с показується shimmer-скелет, потім самі картки. Вниз можна потягнути для перезавантаження.
+3. **Профіль** - дані користувача, редагування (з перевіркою імені й e-mail) і список обраних товарів.
+
+У AppBar - значок кошика з кількістю доданих товарів, тап по ньому кошик очищає.
+
+## Власні віджети
+
+| Віджет | Тип | Що вміє |
+|---|---|---|
+| `CustomButton` | Stateless | 4 стилі, іконка, `isLoading`, кольори з `Theme` |
+| `ProfileWidget` | Stateless | аватар з ініціалами, compact/expanded, менший аватар на екрані вужче 360 |
+| `AnimatedCounter` | Stateful, `TickerProviderStateMixin` | scale-анімація числа, перехід кольору на максимумі, прогрес, кнопки, що «стискаються» |
+| `ProductCard` | Stateful | свайп - обране, тап по картинці - зум, анімація сердечка й кнопки кошика |
+| `Shimmer`, `ProductCardSkeleton` | Stateful / Stateless | мерехтлива заглушка на час завантаження |
+
+Контролери анімацій закриваються в `dispose()`. Є тест, що знімає `AnimatedCounter` з екрана й перевіряє, що виняток не вилітає.
+
+## Структура
+
+```
+lib/
+  main.dart
+  models/    user.dart, product.dart
+  screens/   home_screen.dart (+ вітрина), products_screen.dart, profile_screen.dart
+  widgets/   custom_button, profile_widget, animated_counter, product_card, shimmer
+  utils/     constants.dart, themes.dart, app_state.dart
+test/        тести віджетів, стану і двох-трьох наскрізних сценаріїв
+docs/        architecture.md (діаграми Mermaid)
+```
+
+Від переліку в завданні відрізняється тим, що вітрина віджетів живе в `home_screen.dart` (як `ShowcaseTab`), а не в окремому файлі, і є `shimmer.dart`.
+
+## Стан
+
+`AppState` (`ChangeNotifier`) тримає обране, лічильник кошика і користувача. До дерева він підключений через `AppScope` - це власний `InheritedNotifier`, пакет `provider` не потрібен. Списки в стані не змінюються на місці, а підміняються новими. Схеми потоків і дерево віджетів - у [docs/architecture.md](docs/architecture.md).
+
+## Запуск
+
+```
+flutter pub get
+flutter run            # на підключеному пристрої або емуляторі
+flutter run -d chrome  # у браузері
+```
+
+Перевірка:
+
+```
+flutter analyze
+flutter test
+flutter test --coverage
+```
+
+`flutter analyze` - без зауважень, `flutter test` - 31 тест, усі проходять. Покриття рядків за `lcov` - 91,8 % (425 з 463). Найменше в `shimmer.dart` і `home_screen.dart`: там багато гілок, які зав'язані на таймери та слайдер.
+
+Web-збірка: `flutter build web` проходить (перевірила локально).
+
+На моїй версії Flutter `package:flutter/material.dart` вже позначений застарілим, тому всюди імпортую `package:material_ui/material_ui.dart` (залежність у `pubspec.yaml`).
+
+## Деплой
+
+У `.github/workflows/pages.yml` налаштована збірка й публікація web-версії на GitHub Pages при пуші в `main`. Щоб воно запрацювало, у репозиторії треба ввімкнути Settings - Pages - Source: GitHub Actions. Посилання на живу версію: _ще не опубліковано_.
+
+## Труднощі
+
+- Клас `WidgetsApp` збігається з назвою з самого Flutter, і тест не компілювався (`ambiguous_import`). Перейменувала в `ShopApp`.
+- `Dismissible` за замовчуванням прибирає елемент зі списку. Мені треба було лише перемкнути обране, тому `confirmDismiss` повертає `false`, і картка просто повертається на місце.
+- Для shimmer не хотіла брати пакет, тож зробила на `ShaderMask` з градієнтом, який зсувається за `AnimationController`.
+
+## Що ще не зроблено
+
+- Скриншоти екранів і відео-демо.
+- Посилання на Figma і Miro/Draw.io: діаграми поки лише в Mermaid у `docs/architecture.md`.
+- Посилання на web-демо та APK.
