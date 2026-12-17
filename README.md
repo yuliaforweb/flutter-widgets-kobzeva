@@ -67,7 +67,7 @@ Web-збірка: `flutter build web` проходить (перевірила �
 
 ## Деплой
 
-У `.github/workflows/pages.yml` налаштована збірка й публікація web-версії на GitHub Pages при пуші в `main`. Щоб воно запрацювало, у репозиторії треба ввімкнути Settings - Pages - Source: GitHub Actions. Посилання на живу версію: _ще не опубліковано_.
+У `.github/workflows/pages.yml` налаштована збірка й публікація web-версії на GitHub Pages при пуші в `main`. Щоб воно запрацювало, у репозиторії треба ввімкнути Settings - Pages - Source: GitHub Actions. Жива версія: https://yuliaforweb.github.io/flutter-widgets-kobzeva/
 
 ## Труднощі
 
