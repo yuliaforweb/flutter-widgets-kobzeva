@@ -69,6 +69,10 @@ flowchart TD
     pw --> user
 ```
 
+Та сама схема у форматі Draw.io: [docs/architecture.drawio](docs/architecture.drawio), готова картинка - [docs/architecture.png](docs/architecture.png). Файл `.drawio` можна відкрити на публічному сайті [diagrams.net](https://app.diagrams.net/) (File - Open from - Device), входити в акаунт для цього не треба. На картинці й у `.drawio` прибрано лише лінії від `AppState` та `AppConstants` до моделей `Product` і `User`, щоб вони не перетинали решту; замість них там підпис.
+
+![Схема архітектури](docs/architecture.png)
+
 `HomeScreen`, `ProductsScreen` і `ProfileScreen` беруть стан через `AppScope.of(context)`; при `notifyListeners()` перебудовуються лише ті, хто на нього підписаний.
 
 ## Стан
@@ -101,6 +105,10 @@ Web-збірка: `flutter build web` проходить (перевірила �
 
 У `.github/workflows/pages.yml` налаштована збірка й публікація web-версії на GitHub Pages при пуші в `main`. Щоб воно запрацювало, у репозиторії треба ввімкнути Settings - Pages - Source: GitHub Actions. Жива версія: https://yuliaforweb.github.io/flutter-widgets-kobzeva/
 
+## Відео і APK
+
+Демо-запис (2-3 хв, web-збірка в браузері: віджети, лічильник, товари й обране, профіль) і готовий APK у git не лежать, бо файли великі. Вони додаються у Classroom окремим файлом разом із посиланням на репозиторій. APK збирається командою `flutter build apk --release`, результат лежить у `build/app/outputs/flutter-apk/app-release.apk`.
+
 ## Скріншоти
 
 Знімки зі збірки для web у вузькому вікні.
@@ -119,6 +127,6 @@ Web-збірка: `flutter build web` проходить (перевірила �
 
 ## Що ще не зроблено
 
-- Відео-демо.
-- Посилання на Figma і Miro/Draw.io: діаграми поки лише в Mermaid у `docs/architecture.md`.
-- Посилання на web-демо та APK.
+- Посилання на Figma-дизайн-систему (потрібен мій акаунт у Figma, поки не створювала).
+- Публічне посилання на Miro/Draw.io: сама діаграма є в репозиторії (`docs/architecture.drawio`), але публічного посилання на неї в хмарі немає.
+- Публічне посилання на відео (YouTube/Vimeo): відео додаю у Classroom файлом.
