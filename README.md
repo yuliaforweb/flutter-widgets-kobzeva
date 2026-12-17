@@ -39,6 +39,38 @@ docs/        architecture.md (діаграми Mermaid)
 
 Від переліку в завданні відрізняється тим, що вітрина віджетів живе в `home_screen.dart` (як `ShowcaseTab`), а не в окремому файлі, і є `shimmer.dart`.
 
+## Архітектура
+
+Розкладка за фактичними імпортами в `lib/`. Докладніші схеми потоків є в [docs/architecture.md](docs/architecture.md).
+
+```mermaid
+flowchart TD
+    main["main.dart: ShopApp"] --> scope["AppScope (InheritedNotifier)"]
+    main --> themes["AppThemes"]
+    main --> consts["AppConstants"]
+    scope --> state["AppState (ChangeNotifier)"]
+    main --> home["HomeScreen"]
+    home --> showcase["ShowcaseTab"]
+    home --> products["ProductsScreen"]
+    home --> profile["ProfileScreen"]
+    showcase --> counter["AnimatedCounter"]
+    showcase --> button["CustomButton"]
+    showcase --> pw["ProfileWidget"]
+    products --> card["ProductCard"]
+    products --> shimmer["Shimmer / ProductCardSkeleton"]
+    profile --> pw
+    profile --> button
+    state --> product["Product"]
+    state --> user["User"]
+    state --> consts
+    consts --> product
+    consts --> user
+    card --> product
+    pw --> user
+```
+
+`HomeScreen`, `ProductsScreen` і `ProfileScreen` беруть стан через `AppScope.of(context)`; при `notifyListeners()` перебудовуються лише ті, хто на нього підписаний.
+
 ## Стан
 
 `AppState` (`ChangeNotifier`) тримає обране, лічильник кошика і користувача. До дерева він підключений через `AppScope` - це власний `InheritedNotifier`, пакет `provider` не потрібен. Списки в стані не змінюються на місці, а підміняються новими. Схеми потоків і дерево віджетів - у [docs/architecture.md](docs/architecture.md).
