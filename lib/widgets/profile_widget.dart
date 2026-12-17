@@ -69,7 +69,7 @@ class ProfileWidget extends StatelessWidget {
                   avatar,
                   const SizedBox(width: 12),
                   Expanded(child: texts),
-                  if (editButton != null) editButton,
+                  ?editButton,
                 ],
               ),
             );

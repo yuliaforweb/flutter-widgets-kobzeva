@@ -5,16 +5,16 @@ import 'utils/app_state.dart';
 import 'utils/constants.dart';
 import 'utils/themes.dart';
 
-void main() => runApp(const WidgetsApp());
+void main() => runApp(const ShopApp());
 
-class WidgetsApp extends StatefulWidget {
-  const WidgetsApp({super.key});
+class ShopApp extends StatefulWidget {
+  const ShopApp({super.key});
 
   @override
-  State<WidgetsApp> createState() => _WidgetsAppState();
+  State<ShopApp> createState() => _ShopAppState();
 }
 
-class _WidgetsAppState extends State<WidgetsApp> {
+class _ShopAppState extends State<ShopApp> {
   // стан живе у State, щоб не губитись при перебудові MaterialApp
   final _state = AppState(user: AppConstants.demoUser);
 
